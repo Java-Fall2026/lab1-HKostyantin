@@ -11,6 +11,8 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import ua.library.model.Author;
 import ua.library.model.Book;
+import jakarta.validation.constraints.PositiveOrZero;
+import ua.library.validation.DomainValidation;
 import ua.library.model.Genre;
 import ua.library.repository.SortOrder;
 import ua.library.repository.domain.AuthorRepository;
@@ -286,7 +288,10 @@ class LibraryLab5Test {
                 () -> book("b1", "Bad", LESYA, Genre.FICTION, 1911, Double.NaN));
         assertThrows(IllegalArgumentException.class,
                 () -> book("b2", "Bad", LESYA, Genre.FICTION, 1911, Double.POSITIVE_INFINITY));
-        assertThrows(IllegalArgumentException.class,
-                () -> book("b3", "Bad", LESYA, Genre.FICTION, 1911, -1));
+        Book negativePrice = book("b3", "Bad", LESYA, Genre.FICTION, 1911, -1);
+        assertTrue(DomainValidation.validator().validate(negativePrice).stream()
+                .anyMatch(v -> v.getPropertyPath().toString().equals("price")
+                        && v.getConstraintDescriptor().getAnnotation().annotationType()
+                        .equals(PositiveOrZero.class)));
     }
 }

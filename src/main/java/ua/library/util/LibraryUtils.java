@@ -29,19 +29,6 @@ public final class LibraryUtils {
         return value;
     }
 
-    public static int authorBirthYear(int year) {
-        ValidationHelper.requireInRange(year, ValidationHelper.MIN_AUTHOR_YEAR,
-                LocalDate.now().getYear(), "Author birth year");
-        return year;
-    }
-
-    public static int publishedYear(int year, Author author) {
-        ValidationHelper.requireNotNull(author, "Book author");
-        ValidationHelper.requireInRange(year, author.birthYear(),
-                LocalDate.now().getYear(), "Publication year");
-        return year;
-    }
-
     public static LocalDate issueDate(LocalDate value) {
         ValidationHelper.requireNotNull(value, "Loan issue date");
         if (value.isAfter(LocalDate.now())) {
