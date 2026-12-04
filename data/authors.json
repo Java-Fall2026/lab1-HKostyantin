@@ -1,0 +1,17 @@
+[
+  {"authorCode":"A-15","name":"Леся Українка","birthYear":1871},
+  {"authorCode":"A-16","name":"Іван Франко","birthYear":1856},
+  {"authorCode":"A-17","name":"Тарас Шевченко","birthYear":1814},
+  {"authorCode":"A-19","name":"Ольга Кобилянська","birthYear":1863},
+  {"authorCode":"A-20","name":"Михайло Коцюбинський","birthYear":1864},
+  {"authorCode":"A-21","name":"Валер'ян Підмогильний","birthYear":1901},
+  {"authorCode":"A-22","name":"Остап Вишня","birthYear":1889},
+  {"authorCode":"A-23","name":"Іван Багряний","birthYear":1906},
+  {"authorCode":"A-24","name":"Ліна Костенко","birthYear":1930},
+  {"authorCode":"A-25","name":"Василь Стус","birthYear":1938},
+  {"authorCode":"A-26","name":"Григір Тютюнник","birthYear":1931},
+  {"authorCode":"A-27","name":" ","birthYear":1980},
+  {"authorCode":"wrong","name":"Автор без коректного коду","birthYear":1985},
+  {"authorCode":"A-29","name":"Некоректний рік","birthYear":1700},
+  {"authorCode":"A-15","name":"Повторний запис","birthYear":1871}
+]

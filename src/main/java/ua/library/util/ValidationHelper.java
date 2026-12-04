@@ -2,7 +2,6 @@ package ua.library.util;
 
 final class ValidationHelper {
     static final int MIN_READER_AGE = 14;
-    static final int MIN_AUTHOR_YEAR = 1800;
 
     private ValidationHelper() {
     }

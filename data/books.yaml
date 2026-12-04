@@ -1,0 +1,105 @@
+- isbn: "ISBN-101"
+  title: "Лісова пісня"
+  author: {authorCode: "A-15", name: "Леся Українка", birthYear: 1871}
+  genre: FICTION
+  publishedYear: 1911
+  price: 110.25
+  cataloguedOn: "2026-11-02"
+- isbn: "ISBN-102"
+  title: "Захар Беркут"
+  author: {authorCode: "A-16", name: "Іван Франко", birthYear: 1856}
+  genre: FICTION
+  publishedYear: 1883
+  price: 150.0
+  cataloguedOn: "2026-11-02"
+- isbn: "ISBN-103"
+  title: "Кобзар"
+  author: {authorCode: "A-17", name: "Тарас Шевченко", birthYear: 1814}
+  genre: FICTION
+  publishedYear: 1840
+  price: 110.75
+  cataloguedOn: "2026-11-02"
+- isbn: "ISBN-104"
+  title: "Земля"
+  author: {authorCode: "A-19", name: "Ольга Кобилянська", birthYear: 1863}
+  genre: FICTION
+  publishedYear: 1902
+  price: 145.0
+  cataloguedOn: "2026-11-02"
+- isbn: "ISBN-105"
+  title: "Тіні забутих предків"
+  author: {authorCode: "A-20", name: "Михайло Коцюбинський", birthYear: 1864}
+  genre: FICTION
+  publishedYear: 1911
+  price: 130.0
+  cataloguedOn: "2026-11-02"
+- isbn: "ISBN-106"
+  title: "Місто"
+  author: {authorCode: "A-21", name: "Валер'ян Підмогильний", birthYear: 1901}
+  genre: FICTION
+  publishedYear: 1928
+  price: 180.0
+  cataloguedOn: "2026-11-02"
+- isbn: "ISBN-107"
+  title: "Мисливські усмішки"
+  author: {authorCode: "A-22", name: "Остап Вишня", birthYear: 1889}
+  genre: FICTION
+  publishedYear: 1958
+  price: 100.0
+  cataloguedOn: "2026-11-02"
+- isbn: "ISBN-108"
+  title: "Тигролови"
+  author: {authorCode: "A-23", name: "Іван Багряний", birthYear: 1906}
+  genre: FICTION
+  publishedYear: 1944
+  price: 190.0
+  cataloguedOn: "2026-11-02"
+- isbn: "ISBN-109"
+  title: "Маруся Чурай"
+  author: {authorCode: "A-24", name: "Ліна Костенко", birthYear: 1930}
+  genre: FICTION
+  publishedYear: 1979
+  price: 220.0
+  cataloguedOn: "2026-11-02"
+- isbn: "ISBN-110"
+  title: "Палімпсести"
+  author: {authorCode: "A-25", name: "Василь Стус", birthYear: 1938}
+  genre: FICTION
+  publishedYear: 1986
+  price: 210.0
+  cataloguedOn: "2026-11-02"
+- isbn: "ISBN-111"
+  title: "Климко"
+  author: {authorCode: "A-26", name: "Григір Тютюнник", birthYear: 1931}
+  genre: FICTION
+  publishedYear: 1976
+  price: 120.0
+  cataloguedOn: "2026-11-02"
+- isbn: "ISBN-112"
+  title: " "
+  author: {authorCode: "A-15", name: "Леся Українка", birthYear: 1871}
+  genre: FICTION
+  publishedYear: 1911
+  price: 120.0
+  cataloguedOn: "2026-11-02"
+- isbn: "ISBN-113"
+  title: "Невалідна ціна"
+  author: {authorCode: "A-16", name: "Іван Франко", birthYear: 1856}
+  genre: FICTION
+  publishedYear: 1883
+  price: -15.0
+  cataloguedOn: "2026-11-02"
+- isbn: "ISBN-114"
+  title: "Невалідний рік видання"
+  author: {authorCode: "A-24", name: "Ліна Костенко", birthYear: 1930}
+  genre: FICTION
+  publishedYear: 1920
+  price: 200.0
+  cataloguedOn: "2026-11-02"
+- isbn: "ISBN-101"
+  title: "Повторний запис книги"
+  author: {authorCode: "A-15", name: "Леся Українка", birthYear: 1871}
+  genre: FICTION
+  publishedYear: 1911
+  price: 110.25
+  cataloguedOn: "2026-11-02"

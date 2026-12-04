@@ -2,6 +2,12 @@
 package ua.library;
 
 import java.io.PrintStream;
+import java.io.IOException;
+import ua.library.io.AppProperties;
+import ua.library.io.DataLoader;
+import ua.library.io.FileStorage;
+import ua.library.io.LoadResult;
+import ua.library.validation.DomainValidation;
 import java.nio.charset.StandardCharsets;
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -9,7 +15,6 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.TreeSet;
 import java.util.stream.Stream;
-import java.nio.file.Path;
 import java.util.List;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -40,13 +45,18 @@ public class Main {
         return "ні";
     }
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws IOException {
         System.setOut(new PrintStream(System.out, true, StandardCharsets.UTF_8));
         System.setErr(new PrintStream(System.err, true, StandardCharsets.UTF_8));
         if (args.length > 0 && "--lab5".equals(args[0])) {
             demonstrateLab5();
             return;
         }
+        if (args.length == 0 || !"--legacy".equals(args[0])) {
+            demonstrateLab6();
+            return;
+        }
+        AppProperties config = AppProperties.load();
         System.out.println("=== Лабораторна робота №2. Бібліотечна система. Варіант 3 ===");
 
         Author author = new Author("A-15", "Леся Українка", 1871);
@@ -86,7 +96,7 @@ public class Main {
         }
 
         try {
-            new Book("978-617-002", "  ", author, Genre.SCIENCE, 2010);
+            DomainValidation.requireValid(new Book("978-617-002", "  ", author, Genre.SCIENCE, 2010));
         } catch (IllegalArgumentException e) {
             System.out.println("2. " + e.getMessage());
         }
@@ -170,8 +180,8 @@ public class Main {
 
         System.out.println("\n=== Лабораторна робота №3. Читання CSV ===");
 
-        List<Author> csvAuthors = LibraryCsvLoader.loadAuthors(Path.of("data", "authors.csv"));
-        List<Reader> csvReaders = LibraryCsvLoader.loadReaders(Path.of("data", "readers.csv"));
+        List<Author> csvAuthors = LibraryCsvLoader.loadAuthors(config.path("legacy.authors"));
+        List<Reader> csvReaders = LibraryCsvLoader.loadReaders(config.path("legacy.readers"));
         System.out.println("Завантажено авторів: " + csvAuthors.size());
         System.out.println("Завантажено читачів: " + csvReaders.size());
 
@@ -185,7 +195,7 @@ public class Main {
 
         System.out.println("\nПеревірка відсутнього файла:");
         List<Author> missingAuthors = LibraryCsvLoader.loadAuthors(
-                Path.of("data", "missing_authors.csv"));
+                config.path("legacy.missing"));
         System.out.println("Завантажено з відсутнього файла: " + missingAuthors.size());
 
         log.info("Lab 3 demonstration completed");
@@ -372,5 +382,51 @@ public class Main {
             log.error("Expected failure when reusing consumed stream: {}", expected.getMessage());
             System.out.println("Повторно використати Stream не можна: " + expected.getClass().getSimpleName());
         }
+    }
+
+
+
+    private static void demonstrateLab6() throws IOException {
+        System.out.println("=== Лабораторна робота №6. Бібліотечна система ===");
+        AppProperties config = AppProperties.load();
+        log.info("Configuration loaded");
+        var authorsPath = config.path("data.authors");
+        var booksPath = config.path("data.books");
+        var brokenPath = config.path("data.broken");
+        var savedPath = config.path("data.savedBooks");
+        FileStorage<Author> authorStorage = new FileStorage<>(Author.class);
+        FileStorage<Book> bookStorage = new FileStorage<>(Book.class);
+        AuthorRepository authors = new AuthorRepository();
+        BookRepository books = new BookRepository();
+        var validator = DomainValidation.validator();
+        DataLoader loader = new DataLoader(validator);
+        printResult(authorsPath.toString(), loader.load(authorsPath, authorStorage, authors));
+        printResult(booksPath.toString(), loader.load(booksPath, bookStorage, books));
+        printResult(brokenPath.toString(), loader.load(brokenPath, bookStorage, books));
+
+        if (!books.findAll().isEmpty()) {
+            books.removeByIdentity(books.findAll().getFirst().isbn());
+        }
+        Book newBook = new Book("ISBN-LAB6", "Нова книга", new Author("A-99", "Новий автор", 1980),
+                Genre.SCIENCE, 2020, 250.0, LocalDate.now());
+        if (validator.validate(newBook).isEmpty()) books.addIfAbsent(newBook);
+        try {
+            bookStorage.save(savedPath, books.findAll());
+            log.info("Saved {} books to {}", books.size(), savedPath);
+        } catch (IOException | IllegalArgumentException e) {
+            log.error("Cannot save {}: {}", savedPath, e.getMessage());
+            return;
+        }
+        BookRepository restored = new BookRepository();
+        printResult(savedPath.toString(), loader.load(savedPath, bookStorage, restored));
+        boolean same = books.findAll().equals(restored.findAll());
+        System.out.println("Вміст після повторного завантаження збігається: " + yesOrNo(same));
+        log.info("Round-trip equality: {}", same);
+    }
+
+    private static void printResult(String file, LoadResult result) {
+        System.out.printf("%n%s: прочитано %d, додано %d, відкинуто %d%n",
+                file, result.read(), result.added(), result.rejected().size());
+        result.rejected().forEach(record -> System.out.println(record.description()));
     }
 }

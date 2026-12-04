@@ -16,6 +16,7 @@ import org.slf4j.LoggerFactory;
 import ua.library.exception.InvalidDataException;
 import ua.library.model.Author;
 import ua.library.model.Reader;
+import ua.library.validation.DomainValidation;
 
 public final class LibraryCsvLoader {
     private static final Logger log = LoggerFactory.getLogger(LibraryCsvLoader.class);
@@ -29,8 +30,8 @@ public final class LibraryCsvLoader {
             throw new InvalidDataException("Line " + lineNumber + ": expected authorCode,name,birthYear");
         }
         try {
-            return new Author(parts[0].trim(), parts[1].trim(),
-                    Integer.parseInt(parts[2].trim()));
+            return DomainValidation.requireValid(new Author(parts[0].trim(), parts[1].trim(),
+                    Integer.parseInt(parts[2].trim())));
         } catch (IllegalArgumentException e) {
             throw new InvalidDataException("Line " + lineNumber + ": invalid author data", e);
         }
